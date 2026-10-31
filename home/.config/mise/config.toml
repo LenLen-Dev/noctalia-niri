@@ -1,0 +1,6 @@
+[tools]
+gradle = "latest"
+java = "temurin-8"
+maven = "latest"
+node = "latest"
+"npm:pnpm" = "latest"

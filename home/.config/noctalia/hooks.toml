@@ -1,0 +1,4 @@
+# Noctalia 会话音效
+[hooks]
+started       = "/home/leesyuu/.local/bin/session-sound login"
+shutting_down = "/home/leesyuu/.local/bin/session-sound shutdown"

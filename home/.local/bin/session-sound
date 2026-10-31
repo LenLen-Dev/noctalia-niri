@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# 会话音效：登录 / 关机
+set -euo pipefail
+export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+
+case "${1:-}" in
+    login)
+        sound="$HOME/.local/share/noctalia/custom-sounds/login.oga"
+        delay=1.0
+        ;;
+    shutdown)
+        sound="$HOME/.local/share/noctalia/custom-sounds/shutdown.oga"
+        delay=0
+        ;;
+    *)
+        echo "usage: session-sound login|shutdown" >&2
+        exit 2
+        ;;
+esac
+
+# 等 PipeWire / PulseAudio 就绪，最多 5 秒
+for _ in $(seq 1 50); do
+    if pactl info >/dev/null 2>&1; then
+        break
+    fi
+    sleep 0.1
+done
+
+if [ "$delay" != "0" ]; then
+    sleep "$delay"
+fi
+
+exec paplay "$sound"

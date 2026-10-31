@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory;
+Actions=openKitty;openCode;openNeovide;
+X-KDE-Priority=TopLevel
+
+[Desktop Action openKitty]
+Name=在此处打开 Kitty
+Name[en]=Open Kitty Here
+Icon=kitty
+Exec=kitty --directory %f
+
+[Desktop Action openCode]
+Name=用 VS Code 打开
+Name[en]=Open in VS Code
+Icon=vscode
+Exec=code %f
+
+[Desktop Action openNeovide]
+Name=用 Neovide 打开
+Name[en]=Open in Neovide
+Icon=neovide
+Exec=neovide %f

@@ -1,0 +1,15 @@
+[plugin_store]
+sort = "most_recommended"
+
+[security_migrations]
+calendar_credentials_v1 = true
+
+[template_store]
+sort = "name_asc"
+
+[theme_templates]
+applied_builtin_ids = "btop gtk3 gtk4 niri qt"
+applied_community_ids = ""
+
+[wallpaper_panel]
+flatten = false

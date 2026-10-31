@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# 临时终端：小窗口、浮动；已存在则聚焦到它
+set -euo pipefail
+
+APP_ID="kitty-scratch"
+
+find_win() {
+    niri msg --json windows 2>/dev/null | python3 -c '
+import json, sys
+try:
+    wins = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+for w in wins:
+    if w.get("app_id") == "kitty-scratch":
+        print(w["id"])
+        break
+'
+}
+
+id="$(find_win)"
+if [ -n "${id:-}" ]; then
+    niri msg action focus-window --id "$id" >/dev/null
+    exit 0
+fi
+
+nohup setsid kitty --class "$APP_ID" --title "临时终端" \
+    -o remember_window_size=no \
+    -o initial_window_width=800 \
+    -o initial_window_height=460 \
+    >/dev/null 2>&1 &
+
+for _ in $(seq 1 80); do
+    sleep 0.05
+    id="$(find_win)"
+    [ -n "${id:-}" ] && break
+done
+
+if [ -n "${id:-}" ]; then
+    niri msg action focus-window --id "$id" >/dev/null
+    niri msg action center-window >/dev/null
+fi

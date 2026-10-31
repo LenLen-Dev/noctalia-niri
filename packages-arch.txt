@@ -1,0 +1,48 @@
+# Arch Linux packages relevant to this snapshot (queried 2026-10-31)
+# AUR packages are marked; install names may differ if you use a different repo.
+niri-git                 # AUR / git build
+noctalia                 # AUR
+noctalia-greeter         # optional login greeter
+kitty
+kitty-shell-integration
+kitty-terminfo
+neovide
+neovim
+fcitx5
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+fcitx5-rime
+dolphin
+ark
+qt6ct-kde
+papirus-icon-theme
+btop
+starship
+zsh
+zsh-autosuggestions
+zsh-completions
+zsh-syntax-highlighting
+fuzzel                  # optional launcher, not used by the current niri binds
+nautilus                # installed but not the default file manager
+wireplumber
+pipewire-pulse
+playerctl
+mission-center
+python                  # used by scratch-terminal's JSON parsing
+eza
+bat
+fzf
+zoxide
+fd
+noto-fonts-emoji
+
+# 万象拼音本体：按 AUR/上游安装，包名可能是 rime-wanxiang 或类似名称。
+# 本仓库已带主要词库；语法模型 wanxiang-lts-zh-hans.gram 未包含。
+
+# 字体（仓库不包含字体文件）：
+#   CommitMono Nerd Font
+#   JetBrainsMono Nerd Font
+#   MiSans
+#   LXGW WenKai Screen
+#   Noto Color Emoji

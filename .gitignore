@@ -1,0 +1,27 @@
+# macOS / editor / OS junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.tmp
+
+# Local backups created by older workflows
+*.bak
+*.bak-*
+*.orig
+
+# Logs and caches (should not be committed even if copied by mistake)
+*.log
+**/__pycache__/
+**/.cache/
+
+# Personal state that must never be uploaded
+home/.config/session/
+home/.local/state/noctalia/recently_used.json
+home/.local/state/noctalia/usage_counts.json
+home/.local/state/noctalia/notification_history.json
+
+# If you decide to publish this repo publicly, uncomment the next line
+# and remove the archive from git history before pushing.
+# extras/jetbrains-helper.zip

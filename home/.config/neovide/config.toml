@@ -1,0 +1,15 @@
+[font]
+normal = [
+  { family = "CommitMono Nerd Font", style = "Regular" },
+  { family = "LXGW WenKai Screen", style = "Regular" },
+]
+bold = [
+  { family = "CommitMono Nerd Font", style = "Bold" },
+]
+italic = [
+  { family = "CommitMono Nerd Font", style = "Italic" },
+]
+bold_italic = [
+  { family = "CommitMono Nerd Font", style = "Bold Italic" },
+]
+size = 14.0
