@@ -1,0 +1,13 @@
+#!/bin/sh
+# 更新 dsh 本体（使用 dsh 自带的 node/npm，与系统 node / mise / pnpm 无关）
+set -eu
+ROOT="$HOME/.local/share/dsh"
+PATH="$ROOT/runtime/node/bin:$PATH"
+export PATH
+
+npm install -g --prefix "$ROOT/npm-global" --no-fund --no-audit \
+  --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs \
+  @deepseek-ai/dsh@latest
+
+printf 'dsh version: '
+"$HOME/.local/bin/dsh" --version

@@ -33,7 +33,11 @@ git lfs track '*.gram'
 | `~/.local/state/noctalia/notification_history.json` | 通知历史 |
 | `~/.cache/noctalia/` | 日志与缩略图缓存 |
 | `~/.config/niri/config.kdl.bak-*`、`config.kdl.example` | 历史备份/上游示例 |
-| `~/.config/kitty/*.bak*`、`current-theme.conf` | 旧主题/历史备份 |
+| `~/.config/kitty/*.bak*` | 历史备份（`current-theme.conf` 现在已被 `kitty.conf` include，**已纳入**） |
+| `~/.config/mark-shot/{selection-history,annotation-state}.json`、`*.lock` | 截图选区历史与运行时锁 |
+| `~/.config/fish/fish_variables` | fish 通用变量（含历史路径、PATH 缓存） |
+| `~/.config/fastfetch/.git/` | 上游主题仓库的 clone 元数据 |
+| `~/.local/state/noctalia/plugins/`、`plugin-cache/` | 插件下载缓存 |
 
 ## 授权与密钥
 
@@ -43,7 +47,8 @@ git lfs track '*.gram'
 | `~/.config/JetBrains/*/plugin_*.license` | 插件 license |
 | `~/.config/JetBrains/*/*.db` | IDE 内部状态数据库 |
 | `~/.ssh/` | 不存在，且不应备份 |
-| shell history（`.zsh_history`、`.bash_history`） | 可能含命令中的敏感信息 |
+| shell history（`.zsh_history`、`.bash_history`、`fish_history`） | 可能含命令中的敏感信息 |
+| `plugin_store.recommendation_secret`（`state.toml` 内一行） | 插件商店账号侧凭据字段，提交前用 `grep -v` 剥离 |
 
 `extras/jetbrains-vmoptions/` 只保存了当前的 `-javaagent` 行；安装器不会
 自动覆盖 IDE 的 `*.vmoptions`，请手动合并。
@@ -53,17 +58,35 @@ git lfs track '*.gram'
 | 路径 | 大小 | 原因 |
 |---|---:|---|
 | `~/.icons/macOS/` | 21 MB | 第三方光标主题，未打包；niri 会回退到系统光标 |
-| `~/.local/share/fonts/`、系统字体 | 数十 MB | 字体授权与体积；见 README 的字体清单 |
+| `~/.local/share/fonts/`、系统字体 | **8.6 GB**（Nerd Fonts v3.5.1 整包 + MiSans） | 字体授权与体积；见 [FONTS.md](FONTS.md) |
 | `~/.local/share/icons/` | — | 图标主题由 `papirus-icon-theme` 提供 |
 | `~/Pictures/` 中壁纸以外的图片 | — | 个人文件 |
 
 ## 应用数据
 
-- `~/.config/Code/`、`~/.config/chromium/`、`~/.config/QQ/`：应用数据与缓存；
-- `~/.config/JetBrains/` 的插件与索引；
+- `~/.config/Code/User/settings.json` **已纳入**，其余 `globalStorage/`、
+  `workspaceStorage/`、`History/`、`snippets/`、`~/.vscode/extensions/` 不入库；
+  插件清单用 `docs/vscode-extensions.txt` 代替；
+- `~/.config/chromium/`、`~/.config/QQ/`、`~/.config/alma*`、`~/.config/Folia/`：
+  应用数据与缓存；
+- `~/.config/JetBrains/` 的插件、索引、授权；
 - `~/.local/share/applications/` 中由软件包生成的 `.desktop`；
-- `~/.config/autostart/FlClash.desktop`：与当前应用安装相关，未纳入核心配置；
-- `~/.config/mise/` 只保存了 `config.toml`，不包含 mise 安装的运行时。
+- `~/.config/autostart/FlClash.desktop`：旧版本遗留；当前自启项
+  `Clash Verge.desktop` 已纳入；
+- `~/.config/mise/` 只保存了 `config.toml`，不包含 mise 安装的运行时；
+- `~/.local/share/wowtype/dicts/`（WowType 词库，约几百 MB）只保留配置
+  `conf/wowtype.conf`，词库不入库；
+- `~/.local/share/dsh/`、`~/.local/opt/{alma,imagemagick}/`：自带运行时与二进制。
+
+## 归档而非删除：`archive/`
+
+2026-11 起本机默认 shell 从 zsh 改为 fish（`$SHELL=/usr/bin/fish`，zsh 已从系统卸载），
+所以原来的 `~/.zshenv`、`~/.zshrc`、`~/.config/zsh/*` 被移动到仓库的 `archive/`：
+
+- 保留完整内容与 git 历史，方便以后回退；
+- `install.sh` 只遍历 `home/`，**不会**把它们装回 `$HOME`；
+- 如果确实要恢复 zsh：把 `archive/.zshenv`、`archive/.zshrc` 拷回 `$HOME`，
+  `archive/config-zsh/` 拷回 `~/.config/zsh/`，再 `pacman -S zsh`。
 
 ## 如何扩展
 

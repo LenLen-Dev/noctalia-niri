@@ -1,0 +1,662 @@
+# Rime dictionary
+# encoding: utf-8
+# 用户自定义固定词典 —— 由 wanxiang.custom.yaml 的 translator/packs 引用
+# 内容：PokeMMO 可获得的宝可梦（全国图鉴 No.001-649）官方简体中文名
+# 编码：带调全拼，与主词库一致；支持无声调输入、声调数字筛选、简码与辅助码
+# 删除本文件或去掉 packs 配置即可移除
+---
+name: user
+version: "1.0"
+sort: by_weight
+use_preset_vocabulary: false
+...
+妙蛙种子	miào wā zhǒng zi	2
+妙蛙草	miào wā cǎo	2
+妙蛙花	miào wā huā	2
+小火龙	xiǎo huǒ lóng	2
+火恐龙	huǒ kǒng lóng	2
+喷火龙	pēn huǒ lóng	2
+杰尼龟	jié ní guī	2
+卡咪龟	kǎ mī guī	2
+水箭龟	shuǐ jiàn guī	2
+绿毛虫	lǜ máo chóng	2
+铁甲蛹	tiě jiǎ yǒng	2
+巴大蝶	bā dà dié	2
+独角虫	dú jiǎo chóng	2
+铁壳蛹	tiě ké yǒng	2
+大针蜂	dà zhēn fēng	2
+波波	bō bō	2
+比比鸟	bǐ bǐ niǎo	2
+大比鸟	dà bǐ niǎo	2
+小拉达	xiǎo lā dá	2
+拉达	lā dá	2
+烈雀	liè què	2
+大嘴雀	dà zuǐ què	2
+阿柏蛇	ā bǎi shé	2
+阿柏怪	ā bǎi guài	2
+皮卡丘	pí kǎ qiū	2
+雷丘	léi qiū	2
+穿山鼠	chuān shān shǔ	2
+穿山王	chuān shān wáng	2
+尼多兰	ní duō lán	2
+尼多娜	ní duō nà	2
+尼多后	ní duō hòu	2
+尼多朗	ní duō lǎng	2
+尼多力诺	ní duō lì nuò	2
+尼多王	ní duō wáng	2
+皮皮	pí pí	2
+皮可西	pí kě xī	2
+六尾	liù wěi	2
+九尾	jiǔ wěi	2
+胖丁	pàng dīng	2
+胖可丁	pàng kě dīng	2
+超音蝠	chāo yīn fú	2
+大嘴蝠	dà zuǐ fú	2
+走路草	zǒu lù cǎo	2
+臭臭花	chòu chòu huā	2
+霸王花	bà wáng huā	2
+派拉斯	pài lā sī	2
+派拉斯特	pài lā sī tè	2
+毛球	máo qiú	2
+摩鲁蛾	mó lǔ é	2
+地鼠	dì shǔ	2
+三地鼠	sān dì shǔ	2
+喵喵	miāo miāo	2
+猫老大	māo lǎo dà	2
+可达鸭	kě dá yā	2
+哥达鸭	gē dá yā	2
+猴怪	hóu guài	2
+火暴猴	huǒ bào hóu	2
+卡蒂狗	kǎ dì gǒu	2
+风速狗	fēng sù gǒu	2
+蚊香蝌蚪	wén xiāng kē dǒu	2
+蚊香君	wén xiāng jūn	2
+蚊香泳士	wén xiāng yǒng shì	2
+凯西	kǎi xī	2
+勇基拉	yǒng jī lā	2
+胡地	hú dì	2
+腕力	wàn lì	2
+豪力	háo lì	2
+怪力	guài lì	2
+喇叭芽	lǎ bā yá	2
+口呆花	kǒu dāi huā	2
+大食花	dà shí huā	2
+玛瑙水母	mǎ nǎo shuǐ mǔ	2
+毒刺水母	dú cì shuǐ mǔ	2
+小拳石	xiǎo quán shí	2
+隆隆石	lóng lóng shí	2
+隆隆岩	lóng lóng yán	2
+小火马	xiǎo huǒ mǎ	2
+烈焰马	liè yàn mǎ	2
+呆呆兽	dāi dāi shòu	2
+呆壳兽	dāi ké shòu	2
+小磁怪	xiǎo cí guài	2
+三合一磁怪	sān hé yī cí guài	2
+大葱鸭	dà cōng yā	2
+嘟嘟	dū dū	2
+嘟嘟利	dū dū lì	2
+小海狮	xiǎo hǎi shī	2
+白海狮	bái hǎi shī	2
+臭泥	chòu ní	2
+臭臭泥	chòu chòu ní	2
+大舌贝	dà shé bèi	2
+刺甲贝	cì jiǎ bèi	2
+鬼斯	guǐ sī	2
+鬼斯通	guǐ sī tōng	2
+耿鬼	gěng guǐ	2
+大岩蛇	dà yán shé	2
+催眠貘	cuī mián mò	2
+引梦貘人	yǐn mèng mò rén	2
+大钳蟹	dà qián xiè	2
+巨钳蟹	jù qián xiè	2
+霹雳电球	pī lì diàn qiú	2
+顽皮雷弹	wán pí léi dàn	2
+蛋蛋	dàn dàn	2
+椰蛋树	yē dàn shù	2
+卡拉卡拉	kǎ lā kǎ lā	2
+嘎啦嘎啦	gā lā gā lā	2
+飞腿郎	fēi tuǐ láng	2
+快拳郎	kuài quán láng	2
+大舌头	dà shé tou	2
+瓦斯弹	wǎ sī dàn	2
+双弹瓦斯	shuāng dàn wǎ sī	2
+独角犀牛	dú jiǎo xī niú	2
+钻角犀兽	zuān jiǎo xī shòu	2
+吉利蛋	jí lì dàn	2
+蔓藤怪	màn téng guài	2
+袋兽	dài shòu	2
+墨海马	mò hǎi mǎ	2
+海刺龙	hǎi cì lóng	2
+角金鱼	jiǎo jīn yú	2
+金鱼王	jīn yú wáng	2
+海星星	hǎi xīng xīng	2
+宝石海星	bǎo shí hǎi xīng	2
+魔墙人偶	mó qiáng rén ǒu	2
+飞天螳螂	fēi tiān táng láng	2
+迷唇姐	mí chún jiě	2
+电击兽	diàn jī shòu	2
+鸭嘴火兽	yā zuǐ huǒ shòu	2
+凯罗斯	kǎi luó sī	2
+肯泰罗	kěn tài luó	2
+鲤鱼王	lǐ yú wáng	2
+暴鲤龙	bào lǐ lóng	2
+拉普拉斯	lā pǔ lā sī	2
+百变怪	bǎi biàn guài	2
+伊布	yī bù	2
+水伊布	shuǐ yī bù	2
+雷伊布	léi yī bù	2
+火伊布	huǒ yī bù	2
+多边兽	duō biān shòu	2
+菊石兽	jú shí shòu	2
+多刺菊石兽	duō cì jú shí shòu	2
+化石盔	huà shí kuī	2
+镰刀盔	lián dāo kuī	2
+化石翼龙	huà shí yì lóng	2
+卡比兽	kǎ bǐ shòu	2
+急冻鸟	jí dòng niǎo	2
+闪电鸟	shǎn diàn niǎo	2
+火焰鸟	huǒ yàn niǎo	2
+迷你龙	mí nǐ lóng	2
+哈克龙	hā kè lóng	2
+快龙	kuài lóng	2
+超梦	chāo mèng	2
+梦幻	mèng huàn	2
+菊草叶	jú cǎo yè	2
+月桂叶	yuè guì yè	2
+大竺葵	dà zhú kuí	2
+火球鼠	huǒ qiú shǔ	2
+火岩鼠	huǒ yán shǔ	2
+火暴兽	huǒ bào shòu	2
+小锯鳄	xiǎo jù è	2
+蓝鳄	lán è	2
+大力鳄	dà lì è	2
+尾立	wěi lì	2
+大尾立	dà wěi lì	2
+咕咕	gū gū	2
+猫头夜鹰	māo tóu yè yīng	2
+芭瓢虫	bā piáo chóng	2
+安瓢虫	ān piáo chóng	2
+圆丝蛛	yuán sī zhū	2
+阿利多斯	ā lì duō sī	2
+叉字蝠	chā zì fú	2
+灯笼鱼	dēng lóng yú	2
+电灯怪	diàn dēng guài	2
+皮丘	pí qiū	2
+皮宝宝	pí bǎo bao	2
+宝宝丁	bǎo bao dīng	2
+波克比	bō kè bǐ	2
+波克基古	bō kè jī gǔ	2
+天然雀	tiān rán què	2
+天然鸟	tiān rán niǎo	2
+咩利羊	miē lì yáng	2
+茸茸羊	róng róng yáng	2
+电龙	diàn lóng	2
+美丽花	měi lì huā	2
+玛力露	mǎ lì lù	2
+玛力露丽	mǎ lì lù lì	2
+树才怪	shù cái guài	2
+蚊香蛙皇	wén xiāng wā huáng	2
+毽子草	jiàn zi cǎo	2
+毽子花	jiàn zi huā	2
+毽子棉	jiàn zi mián	2
+长尾怪手	cháng wěi guài shǒu	2
+向日种子	xiàng rì zhǒng zi	2
+向日花怪	xiàng rì huā guài	2
+蜻蜻蜓	qīng qīng tíng	2
+乌波	wū bō	2
+沼王	zhǎo wáng	2
+太阳伊布	tài yáng yī bù	2
+月亮伊布	yuè liàng yī bù	2
+黑暗鸦	hēi àn yā	2
+呆呆王	dāi dāi wáng	2
+梦妖	mèng yāo	2
+未知图腾	wèi zhī tú téng	2
+果然翁	guǒ rán wēng	2
+麒麟奇	qí lín qí	2
+榛果球	zhēn guǒ qiú	2
+佛烈托斯	fú liè tuō sī	2
+土龙弟弟	tǔ lóng dì di	2
+天蝎	tiān xiē	2
+大钢蛇	dà gāng shé	2
+布鲁	bù lǔ	2
+布鲁皇	bù lǔ huáng	2
+千针鱼	qiān zhēn yú	2
+巨钳螳螂	jù qián táng láng	2
+壶壶	hú hú	2
+赫拉克罗斯	hè lā kè luó sī	2
+狃拉	niǔ lā	2
+熊宝宝	xióng bǎo bao	2
+圈圈熊	quān quān xióng	2
+熔岩虫	róng yán chóng	2
+熔岩蜗牛	róng yán wō niú	2
+小山猪	xiǎo shān zhū	2
+长毛猪	cháng máo zhū	2
+太阳珊瑚	tài yáng shān hú	2
+铁炮鱼	tiě pào yú	2
+章鱼桶	zhāng yú tǒng	2
+信使鸟	xìn shǐ niǎo	2
+巨翅飞鱼	jù chì fēi yú	2
+盔甲鸟	kuī jiǎ niǎo	2
+戴鲁比	dài lǔ bǐ	2
+黑鲁加	hēi lǔ jiā	2
+刺龙王	cì lóng wáng	2
+小小象	xiǎo xiǎo xiàng	2
+顿甲	dùn jiǎ	2
+多边兽２型	duō biān shòu èr xíng	2
+多边兽2型	duō biān shòu èr xíng	2
+惊角鹿	jīng jiǎo lù	2
+图图犬	tú tú quǎn	2
+无畏小子	wú wèi xiǎo zi	2
+战舞郎	zhàn wǔ láng	2
+迷唇娃	mí chún wá	2
+电击怪	diàn jī guài	2
+鸭嘴宝宝	yā zuǐ bǎo bǎo	2
+大奶罐	dà nǎi guàn	2
+幸福蛋	xìng fú dàn	2
+雷公	léi gōng	2
+炎帝	yán dì	2
+水君	shuǐ jūn	2
+幼基拉斯	yòu jī lā sī	2
+沙基拉斯	shā jī lā sī	2
+班基拉斯	bān jī lā sī	2
+洛奇亚	luò qí yà	2
+凤王	fèng wáng	2
+时拉比	shí lā bǐ	2
+木守宫	mù shǒu gōng	2
+森林蜥蜴	sēn lín xī yì	2
+蜥蜴王	xī yì wáng	2
+火稚鸡	huǒ zhì jī	2
+力壮鸡	lì zhuàng jī	2
+火焰鸡	huǒ yàn jī	2
+水跃鱼	shuǐ yuè yú	2
+沼跃鱼	zhǎo yuè yú	2
+巨沼怪	jù zhǎo guài	2
+土狼犬	tǔ láng quǎn	2
+大狼犬	dà láng quǎn	2
+蛇纹熊	shé wén xióng	2
+直冲熊	zhí chōng xióng	2
+刺尾虫	cì wěi chóng	2
+甲壳茧	jiǎ qiào jiǎn	2
+狩猎凤蝶	shòu liè fèng dié	2
+盾甲茧	dùn jiǎ jiǎn	2
+毒粉蛾	dú fěn é	2
+莲叶童子	lián yè tóng zi	2
+莲帽小童	lián mào xiǎo tóng	2
+乐天河童	lè tiān hé tóng	2
+橡实果	xiàng shí guǒ	2
+长鼻叶	cháng bí yè	2
+狡猾天狗	jiǎo huá tiān gǒu	2
+傲骨燕	ào gǔ yàn	2
+大王燕	dà wáng yàn	2
+长翅鸥	cháng chì ōu	2
+大嘴鸥	dà zuǐ ōu	2
+拉鲁拉丝	lā lǔ lā sī	2
+奇鲁莉安	qí lǔ lì ān	2
+沙奈朵	shā nài duǒ	2
+溜溜糖球	liū liū táng qiú	2
+雨翅蛾	yǔ chì é	2
+蘑蘑菇	mó mó gū	2
+斗笠菇	dǒu lì gū	2
+懒人獭	lǎn rén tǎ	2
+过动猿	guò dòng yuán	2
+请假王	qǐng jià wáng	2
+土居忍士	tǔ jū rěn shì	2
+铁面忍者	tiě miàn rěn zhě	2
+脱壳忍者	tuō ké rěn zhě	2
+咕妞妞	gū niū niū	2
+吼爆弹	hǒu bào dàn	2
+爆音怪	bào yīn guài	2
+幕下力士	mù xià lì shì	2
+铁掌力士	tiě zhǎng lì shì	2
+露力丽	lù lì lì	2
+朝北鼻	cháo běi bí	2
+向尾喵	xiàng wěi miāo	2
+优雅猫	yōu yǎ māo	2
+勾魂眼	gōu hún yǎn	2
+大嘴娃	dà zuǐ wá	2
+可可多拉	kě kě duō lā	2
+可多拉	kě duō lā	2
+波士可多拉	bō shì kě duō lā	2
+玛沙那	mǎ shā nà	2
+恰雷姆	qià léi mǔ	2
+落雷兽	luò léi shòu	2
+雷电兽	léi diàn shòu	2
+正电拍拍	zhèng diàn pāi pāi	2
+负电拍拍	fù diàn pāi pāi	2
+电萤虫	diàn yíng chóng	2
+甜甜萤	tián tián yíng	2
+毒蔷薇	dú qiáng wēi	2
+溶食兽	róng shí shòu	2
+吞食兽	tūn shí shòu	2
+利牙鱼	lì yá yú	2
+巨牙鲨	jù yá shā	2
+吼吼鲸	hǒu hǒu jīng	2
+吼鲸王	hǒu jīng wáng	2
+呆火驼	dāi huǒ tuó	2
+喷火驼	pēn huǒ tuó	2
+煤炭龟	méi tàn guī	2
+跳跳猪	tiào tiào zhū	2
+噗噗猪	pū pū zhū	2
+晃晃斑	huàng huàng bān	2
+大颚蚁	dà è yǐ	2
+超音波幼虫	chāo yīn bō yòu chóng	2
+沙漠蜻蜓	shā mò qīng tíng	2
+刺球仙人掌	cì qiú xiān rén zhǎng	2
+梦歌仙人掌	mèng gē xiān rén zhǎng	2
+青绵鸟	qīng mián niǎo	2
+七夕青鸟	qī xī qīng niǎo	2
+猫鼬斩	māo yòu zhǎn	2
+饭匙蛇	fàn shi shé	2
+月石	yuè shí	2
+太阳岩	tài yáng yán	2
+泥泥鳅	ní ní qiū	2
+鲶鱼王	nián yú wáng	2
+龙虾小兵	lóng xiā xiǎo bīng	2
+铁螯龙虾	tiě áo lóng xiā	2
+天秤偶	tiān chèng ǒu	2
+念力土偶	niàn lì tǔ ǒu	2
+触手百合	chù shǒu bǎi hé	2
+摇篮百合	yáo lán bǎi hé	2
+太古羽虫	tài gǔ yǔ chóng	2
+太古盔甲	tài gǔ kuī jiǎ	2
+丑丑鱼	chǒu chǒu yú	2
+美纳斯	měi nà sī	2
+飘浮泡泡	piāo fú pào pào	2
+变隐龙	biàn yǐn lóng	2
+怨影娃娃	yuàn yǐng wá wá	2
+诅咒娃娃	zǔ zhòu wá wá	2
+夜巡灵	yè xún líng	2
+彷徨夜灵	páng huáng yè líng	2
+热带龙	rè dài lóng	2
+风铃铃	fēng líng líng	2
+阿勃梭鲁	ā bó suō lǔ	2
+小果然	xiǎo guǒ rán	2
+雪童子	xuě tóng zǐ	2
+冰鬼护	bīng guǐ hù	2
+海豹球	hǎi bào qiú	2
+海魔狮	hǎi mó shī	2
+帝牙海狮	dì yá hǎi shī	2
+珍珠贝	zhēn zhū bèi	2
+猎斑鱼	liè bān yú	2
+樱花鱼	yīng huā yú	2
+古空棘鱼	gǔ kōng jí yú	2
+爱心鱼	ài xīn yú	2
+宝贝龙	bǎo bèi lóng	2
+甲壳龙	jiǎ qiào lóng	2
+暴飞龙	bào fēi lóng	2
+铁哑铃	tiě yǎ líng	2
+金属怪	jīn shǔ guài	2
+巨金怪	jù jīn guài	2
+雷吉洛克	léi jí luò kè	2
+雷吉艾斯	léi jí ài sī	2
+雷吉斯奇鲁	léi jí sī qí lǔ	2
+拉帝亚斯	lā dì yà sī	2
+拉帝欧斯	lā dì ōu sī	2
+盖欧卡	gài ōu kǎ	2
+固拉多	gù lā duō	2
+烈空坐	liè kōng zuò	2
+基拉祈	jī lā qí	2
+代欧奇希斯	dài ōu qí xī sī	2
+草苗龟	cǎo miáo guī	2
+树林龟	shù lín guī	2
+土台龟	tǔ tái guī	2
+小火焰猴	xiǎo huǒ yàn hóu	2
+猛火猴	měng huǒ hóu	2
+烈焰猴	liè yàn hóu	2
+波加曼	bō jiā màn	2
+波皇子	bō huáng zi	2
+帝王拿波	dì wáng ná bō	2
+姆克儿	mǔ kè ér	2
+姆克鸟	mǔ kè niǎo	2
+姆克鹰	mǔ kè yīng	2
+大牙狸	dà yá lí	2
+大尾狸	dà wěi lí	2
+圆法师	yuán fǎ shī	2
+音箱蟀	yīn xiāng shuài	2
+小猫怪	xiǎo māo guài	2
+勒克猫	lè kè māo	2
+伦琴猫	lún qín māo	2
+含羞苞	hán xiū bāo	2
+罗丝雷朵	luó sī léi duǒ	2
+头盖龙	tóu gài lóng	2
+战槌龙	zhàn chuí lóng	2
+盾甲龙	dùn jiǎ lóng	2
+护城龙	hù chéng lóng	2
+结草儿	jié cǎo ér	2
+结草贵妇	jié cǎo guì fù	2
+绅士蛾	shēn shì é	2
+三蜜蜂	sān mì fēng	2
+蜂女王	fēng nǚ wáng	2
+帕奇利兹	pà qí lì zī	2
+泳圈鼬	yǒng quān yòu	2
+浮潜鼬	fú qián yòu	2
+樱花宝	yīng huā bǎo	2
+樱花儿	yīng huā er	2
+无壳海兔	wú ké hǎi tù	2
+海兔兽	hǎi tù shòu	2
+双尾怪手	shuāng wěi guài shǒu	2
+飘飘球	piāo piāo qiú	2
+随风球	suí fēng qiú	2
+卷卷耳	juàn juàn ěr	2
+长耳兔	cháng ěr tù	2
+梦妖魔	mèng yāo mó	2
+乌鸦头头	wū yā tou tóu	2
+魅力喵	mèi lì miāo	2
+东施喵	dōng shī miāo	2
+铃铛响	líng dang xiǎng	2
+臭鼬噗	chòu yòu pū	2
+坦克臭鼬	tǎn kè chòu yòu	2
+铜镜怪	tóng jìng guài	2
+青铜钟	qīng tóng zhōng	2
+盆才怪	pén cái guài	2
+魔尼尼	mó ní ní	2
+小福蛋	xiǎo fú dàn	2
+聒噪鸟	guō zào niǎo	2
+花岩怪	huā yán guài	2
+圆陆鲨	yuán lù shā	2
+尖牙陆鲨	jiān yá lù shā	2
+烈咬陆鲨	liè yǎo lù shā	2
+小卡比兽	xiǎo kǎ bǐ shòu	2
+利欧路	lì ōu lù	2
+路卡利欧	lù kǎ lì ōu	2
+沙河马	shā hé mǎ	2
+河马兽	hé mǎ shòu	2
+钳尾蝎	qián wěi xiē	2
+龙王蝎	lóng wáng xiē	2
+不良蛙	bù liáng wā	2
+毒骷蛙	dú kū wā	2
+尖牙笼	jiān yá lóng	2
+荧光鱼	yíng guāng yú	2
+霓虹鱼	ní hóng yú	2
+小球飞鱼	xiǎo qiú fēi yú	2
+雪笠怪	xuě lì guài	2
+暴雪王	bào xuě wáng	2
+玛狃拉	mǎ niǔ lā	2
+自爆磁怪	zì bào cí guài	2
+大舌舔	dà shé tiǎn	2
+超甲狂犀	chāo jiǎ kuáng xī	2
+巨蔓藤	jù màn téng	2
+电击魔兽	diàn jī mó shòu	2
+鸭嘴炎兽	yā zuǐ yán shòu	2
+波克基斯	bō kè jī sī	2
+远古巨蜓	yuǎn gǔ jù tíng	2
+叶伊布	yè yī bù	2
+冰伊布	bīng yī bù	2
+天蝎王	tiān xiē wáng	2
+象牙猪	xiàng yá zhū	2
+多边兽乙型	duō biān shòu yǐ xíng	2
+艾路雷朵	ài lù léi duǒ	2
+大朝北鼻	dà cháo běi bí	2
+黑夜魔灵	hēi yè mó líng	2
+雪妖女	xuě yāo nǚ	2
+洛托姆	luò tuō mǔ	2
+由克希	yóu kè xī	2
+艾姆利多	ài mǔ lì duō	2
+亚克诺姆	yà kè nuò mǔ	2
+帝牙卢卡	dì yá lú kǎ	2
+帕路奇亚	pà lù qí yà	2
+席多蓝恩	xí duō lán ēn	2
+雷吉奇卡斯	léi jí qí kǎ sī	2
+骑拉帝纳	qí lā dì nà	2
+克雷色利亚	kè léi sè lì yà	2
+霏欧纳	fēi ōu nà	2
+玛纳霏	mǎ nà fēi	2
+达克莱伊	dá kè lái yī	2
+谢米	xiè mǐ	2
+阿尔宙斯	ā ěr zhòu sī	2
+比克提尼	bǐ kè tí ní	2
+藤藤蛇	téng téng shé	2
+青藤蛇	qīng téng shé	2
+君主蛇	jūn zhǔ shé	2
+暖暖猪	nuǎn nuǎn zhū	2
+炒炒猪	chǎo chǎo zhū	2
+炎武王	yán wǔ wáng	2
+水水獭	shuǐ shuǐ tǎ	2
+双刃丸	shuāng rèn wán	2
+大剑鬼	dà jiàn guǐ	2
+探探鼠	tàn tàn shǔ	2
+步哨鼠	bù shào shǔ	2
+小约克	xiǎo yuē kè	2
+哈约克	hā yuē kè	2
+长毛狗	cháng máo gǒu	2
+扒手猫	pá shǒu māo	2
+酷豹	kù bào	2
+花椰猴	huā yē hóu	2
+花椰猿	huā yē yuán	2
+爆香猴	bào xiāng hóu	2
+爆香猿	bào xiāng yuán	2
+冷水猴	lěng shuǐ hóu	2
+冷水猿	lěng shuǐ yuán	2
+食梦梦	shí mèng mèng	2
+梦梦蚀	mèng mèng shí	2
+豆豆鸽	dòu dòu gē	2
+咕咕鸽	gū gū gē	2
+高傲雉鸡	gāo ào zhì jī	2
+斑斑马	bān bān mǎ	2
+雷电斑马	léi diàn bān mǎ	2
+石丸子	shí wán zi	2
+地幔岩	dì màn yán	2
+庞岩怪	páng yán guài	2
+滚滚蝙蝠	gǔn gǔn biān fú	2
+心蝙蝠	xīn biān fú	2
+螺钉地鼠	luó dīng dì shǔ	2
+龙头地鼠	lóng tóu dì shǔ	2
+差不多娃娃	chà bu duō wá wá	2
+搬运小匠	bān yùn xiǎo jiàng	2
+铁骨土人	tiě gǔ tǔ rén	2
+修建老匠	xiū jiàn lǎo jiàng	2
+圆蝌蚪	yuán kē dǒu	2
+蓝蟾蜍	lán chán chú	2
+蟾蜍王	chán chú wáng	2
+投摔鬼	tóu shuāi guǐ	2
+打击鬼	dǎ jī guǐ	2
+虫宝包	chóng bǎo bāo	2
+宝包茧	bǎo bāo jiǎn	2
+保姆虫	bǎo mǔ chóng	2
+百足蜈蚣	bǎi zú wú gōng	2
+车轮球	chē lún qiú	2
+蜈蚣王	wú gōng wáng	2
+木棉球	mù mián qiú	2
+风妖精	fēng yāo jīng	2
+百合根娃娃	bǎi hé gēn wá wá	2
+裙儿小姐	qún ér xiǎo jiě	2
+野蛮鲈鱼	yě mán lú yú	2
+黑眼鳄	hēi yǎn è	2
+混混鳄	hùn hùn è	2
+流氓鳄	liú máng è	2
+火红不倒翁	huǒ hóng bù dǎo wēng	2
+达摩狒狒	dá mó fèi fèi	2
+沙铃仙人掌	shā líng xiān rén zhǎng	2
+石居蟹	shí jū xiè	2
+岩殿居蟹	yán diàn jū xiè	2
+滑滑小子	huá huá xiǎo zi	2
+头巾混混	tóu jīn hùn hùn	2
+象征鸟	xiàng zhēng niǎo	2
+哭哭面具	kū kū miàn jù	2
+迭失棺	dié shī guān	2
+原盖海龟	yuán gài hǎi guī	2
+肋骨海龟	lèi gǔ hǎi guī	2
+始祖小鸟	shǐ zǔ xiǎo niǎo	2
+始祖大鸟	shǐ zǔ dà niǎo	2
+破破袋	pò pò dài	2
+灰尘山	huī chén shān	2
+索罗亚	suǒ luó yà	2
+索罗亚克	suǒ luó yà kè	2
+泡沫栗鼠	pào mò lì shǔ	2
+奇诺栗鼠	qí nuò lì shǔ	2
+哥德宝宝	gē dé bǎo bǎo	2
+哥德小童	gē dé xiǎo tóng	2
+哥德小姐	gē dé xiǎo jiě	2
+单卵细胞球	dān luǎn xì bāo qiú	2
+双卵细胞球	shuāng luǎn xì bāo qiú	2
+人造细胞卵	rén zào xì bāo luǎn	2
+鸭宝宝	yā bǎo bao	2
+舞天鹅	wǔ tiān é	2
+迷你冰	mí nǐ bīng	2
+多多冰	duō duō bīng	2
+双倍多多冰	shuāng bèi duō duō bīng	2
+四季鹿	sì jì lù	2
+萌芽鹿	méng yá lù	2
+电飞鼠	diàn fēi shǔ	2
+盖盖虫	gài gài chóng	2
+骑士蜗牛	qí shì wō niú	2
+哎呀球菇	āi yā qiú gū	2
+败露球菇	bài lù qiú gū	2
+轻飘飘	qīng piāo piāo	2
+胖嘟嘟	pàng dū dū	2
+保姆曼波	bǎo mǔ màn bō	2
+电电虫	diàn diàn chóng	2
+电蜘蛛	diàn zhī zhū	2
+种子铁球	zhǒng zi tiě qiú	2
+坚果哑铃	jiān guǒ yǎ líng	2
+齿轮儿	chǐ lún ér	2
+齿轮组	chǐ lún zǔ	2
+齿轮怪	chǐ lún guài	2
+麻麻小鱼	má má xiǎo yú	2
+麻麻鳗	má má mán	2
+麻麻鳗鱼王	má má mán yú wáng	2
+小灰怪	xiǎo huī guài	2
+大宇怪	dà yǔ guài	2
+烛光灵	zhú guāng líng	2
+灯火幽灵	dēng huǒ yōu líng	2
+水晶灯火灵	shuǐ jīng dēng huǒ líng	2
+牙牙	yá yá	2
+斧牙龙	fǔ yá lóng	2
+双斧战龙	shuāng fǔ zhàn lóng	2
+喷嚏熊	pēn tì xióng	2
+冻原熊	dòng yuán xióng	2
+几何雪花	jǐ hé xuě huā	2
+小嘴蜗	xiǎo zuǐ wō	2
+敏捷虫	mǐn jié chóng	2
+泥巴鱼	ní bā yú	2
+功夫鼬	gōng fu yòu	2
+师父鼬	shī fù yòu	2
+赤面龙	chì miàn lóng	2
+泥偶小人	ní ǒu xiǎo rén	2
+泥偶巨人	ní ǒu jù rén	2
+驹刀小兵	jū dāo xiǎo bīng	2
+劈斩司令	pī zhǎn sī lìng	2
+爆炸头水牛	bào zhà tóu shuǐ niú	2
+毛头小鹰	máo tóu xiǎo yīng	2
+勇士雄鹰	yǒng shì xióng yīng	2
+秃鹰丫头	tū yīng yā tou	2
+秃鹰娜	tū yīng nà	2
+熔蚁兽	róng yǐ shòu	2
+铁蚁	tiě yǐ	2
+单首龙	dān shǒu lóng	2
+双首暴龙	shuāng shǒu bào lóng	2
+三首恶龙	sān shǒu è lóng	2
+燃烧虫	rán shāo chóng	2
+火神蛾	huǒ shén é	2
+勾帕路翁	gōu pà lù wēng	2
+代拉基翁	dài lā jī wēng	2
+毕力吉翁	bì lì jí wēng	2
+龙卷云	lóng juǎn yún	2
+雷电云	léi diàn yún	2
+莱希拉姆	lái xī lā mǔ	2
+捷克罗姆	jié kè luó mǔ	2
+土地云	tǔ dì yún	2
+酋雷姆	qiú léi mǔ	2
+凯路迪欧	kǎi lù dí ōu	2
+美洛耶塔	měi luò yé tǎ	2
+盖诺赛克特	gài nuò sài kè tè	2

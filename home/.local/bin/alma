@@ -1,0 +1,2 @@
+#!/bin/bash
+exec "/home/leesyuu/.local/opt/alma/alma-server/resources/bun/bun" "/home/leesyuu/.local/opt/alma/alma-server/resources/cli/alma" "$@"

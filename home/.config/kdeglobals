@@ -136,10 +136,10 @@ ForegroundVisited=155,89,182
 ColorScheme=BreezeDark
 ColorSchemeHash=27363f5706202c1c8261fbda7381ddaab8ad48f3
 Name=noctalia
-fixed=CommitMono Nerd Font,11,-1,5,50,0,0,0,0,0
-font=MiSans,11,-1,5,50,0,0,0,0,0
-menuFont=MiSans,11,-1,5,50,0,0,0,0,0
-toolBarFont=MiSans,11,-1,5,50,0,0,0,0,0
+fixed=JetBrainsMono Nerd Font Mono,11,-1,5,50,0,0,0,0,0
+font=JetBrainsMono Nerd Font Propo,11,-1,5,50,0,0,0,0,0
+menuFont=JetBrainsMono Nerd Font Propo,11,-1,5,50,0,0,0,0,0
+toolBarFont=JetBrainsMono Nerd Font Propo,11,-1,5,50,0,0,0,0,0
 
 [Icons]
 Theme=Papirus-Dark
@@ -158,7 +158,7 @@ Show Inline Previews=true
 Show Preview=false
 Show Speedbar=true
 Show hidden files=false
-Sort by=Name
+Sort by=Date
 Sort directories first=true
 Sort hidden files last=false
 Sort reversed=false

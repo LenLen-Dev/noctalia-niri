@@ -58,8 +58,37 @@ local function term_opts()
   return { cwd = cwd, env = venv_env(cwd) }
 end
 
-local function term_focus()
-  Snacks.terminal.focus(nil, term_opts())
+--- 当前 tab 里已经显示出来的 snacks 终端（有就说明这次按键该「关」）
+---@return snacks.win?
+local function term_visible()
+  local wins = vim.api.nvim_tabpage_list_wins(0)
+  for _, t in ipairs(Snacks.terminal.list()) do
+    for _, win in ipairs(wins) do
+      if vim.api.nvim_win_get_buf(win) == t.buf then
+        return t
+      end
+    end
+  end
+end
+
+-- 上一次通过快捷键开出来的终端。关掉后 buffer 还活着，再按一次直接唤回同一个，
+-- 而不是按当前 cwd 又新建一个（否则从别的项目里按一次会多出一个终端）。
+---@type snacks.win?
+local last_term
+
+--- 一次开、再按一次关
+local function term_toggle()
+  local visible = term_visible()
+  if visible then
+    visible:hide()
+    last_term = visible
+    return
+  end
+  if last_term and last_term:buf_valid() then
+    last_term:show():focus()
+    return
+  end
+  last_term = Snacks.terminal.focus(nil, term_opts())
 end
 
 vim.keymap.set("n", "<leader>ft", function()
@@ -70,10 +99,11 @@ vim.keymap.set("n", "<leader>fT", function()
   Snacks.terminal()
 end, { desc = "Terminal (cwd)" })
 
-vim.keymap.set({ "n", "t" }, "<C-/>", term_focus, { desc = "Terminal (Root Dir)" })
-vim.keymap.set({ "n", "t" }, "<C-_>", term_focus, { desc = "which_key_ignore" })
--- Ctrl+, 也指向同一个终端（是否真的能收到这个键取决于你的终端模拟器）
-vim.keymap.set({ "n", "t" }, "<C-,>", term_focus, { desc = "Terminal (Root Dir)" })
+-- 终端开关：按一次开、再按一次关（关掉只是隐藏窗口，进程继续跑）
+vim.keymap.set({ "n", "t" }, "<C-/>", term_toggle, { desc = "Toggle Terminal (Root Dir)" })
+vim.keymap.set({ "n", "t" }, "<C-_>", term_toggle, { desc = "which_key_ignore" })
+-- Ctrl+, 也指向同一个开关（终端模拟器/GUI 得能把这个键传给 Neovim）
+vim.keymap.set({ "n", "t" }, "<C-,>", term_toggle, { desc = "Toggle Terminal (Root Dir)" })
 
 -------------------------------------------------------------------------------
 -- 插入模式：Ctrl+Shift+V 粘贴系统剪贴板

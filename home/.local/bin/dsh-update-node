@@ -1,0 +1,28 @@
+#!/bin/sh
+# 原子替换 dsh 自带的 node 运行时（旧版本保留为 runtime/node.prev）
+# 用法: dsh-update-node v26.13.0   （版本号见 https://nodejs.org/dist/index.json）
+set -eu
+VER="${1:?用法: dsh-update-node v26.13.0}"
+ROOT="$HOME/.local/share/dsh"
+ARCH=linux-x64
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+curl -fsSLO "https://nodejs.org/dist/$VER/node-$VER-$ARCH.tar.xz"
+curl -fsSLO "https://nodejs.org/dist/$VER/SHASUMS256.txt"
+grep "node-$VER-$ARCH.tar.xz" SHASUMS256.txt | sha256sum -c -
+
+mkdir new
+tar -xJf "node-$VER-$ARCH.tar.xz" -C new --strip-components=1
+"$TMP/new/bin/node" -v
+
+rm -rf "$ROOT/runtime/node.prev"
+mv "$ROOT/runtime/node" "$ROOT/runtime/node.prev"
+mv "$TMP/new" "$ROOT/runtime/node"
+
+printf 'node now: '
+"$ROOT/runtime/node/bin/node" -v
+printf 'dsh  now: '
+"$HOME/.local/bin/dsh" --version

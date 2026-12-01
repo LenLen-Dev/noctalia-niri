@@ -1,0 +1,4 @@
+# 注意：ascii_composer / switches 这里写了**不生效**——AsciiComposer 与 switches
+# 都从方案配置读取，必须写在 <方案>.custom.yaml 里（各方案补丁已含）。
+# 本文件只保留对真正走 default 配置的项的补丁，当前无必需项。
+patch: {}

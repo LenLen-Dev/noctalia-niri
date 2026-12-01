@@ -78,3 +78,20 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
+
+-------------------------------------------------------------------------------
+-- Neovide：帧率
+-------------------------------------------------------------------------------
+-- 显示器是 2560x1440 @165Hz（niri: eDP-2 当前 165.003Hz），所以把 Neovide 的
+-- 渲染目标也设成 165。
+--
+-- 注意这个值**只在关闭 vsync 时才生效**（官方文档原话："This setting is only
+-- effective when not using vsync, for example by passing --no-vsync"）。vsync
+-- 开着（默认）时渲染节拍由合成器/显示器决定，也就是已经是 165Hz 了；
+-- 设 g:neovide_refresh_rate 只是为了在你想用 --no-vsync 换取更低延迟时有正确的上限。
+--
+-- 失焦时降帧省电（默认值就是 5；Wayland 下不一定生效）。
+if vim.g.neovide then
+  vim.g.neovide_refresh_rate = 165
+  vim.g.neovide_refresh_rate_idle = 5
+end

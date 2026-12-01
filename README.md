@@ -1,20 +1,22 @@
 # noctalia-niri
 
-个人 **Arch Linux + niri + Noctalia** 桌面配置快照，保存于 2026-10-31。
+个人 **Arch Linux + niri + Noctalia** 桌面配置快照，保存于 2026-12-01。
 
-- 桌面：niri 26.04 + Noctalia 5.4.0
-- 终端：kitty 0.49.2
-- 编辑器：Neovim（LazyVim）+ Neovide 0.16.2
-- 输入法：fcitx5 + Rime / 万象拼音
+- 桌面：niri 26.04 + Noctalia 5.6.0
+- 终端：kitty 0.51.1；补全工具 eza / bat / fastfetch
+- 编辑器：Neovim（LazyVim）+ Neovide 0.16.2；VS Code（插件清单见 [docs/VSCODE.md](docs/VSCODE.md)）
+- 输入法：fcitx5 + Rime / 万象拼音（另有 WowType 配置）
+- 截图：mark-shot 0.2.6（标注 + OCR，常驻托盘）
 - 文件管理器：Dolphin（含“在此处打开”服务菜单）
-- Shell：zsh + Starship + mise
+- Shell：fish 4.9.3 + Starship + mise（zsh 配置已归档，见 `archive/`）
 - 其他：`.jetbrains-helper` 压缩包（JetBrains 补丁，见下方警告）
 
 > 这是一个**个人快照**，不是可移植的上游项目。配置中包含用户名路径、壁纸、
 > 输入法词库和第三方二进制文件；上传前请先阅读 [安全与仓库可见性](#安全与仓库可见性)。
 >
-> 文件数量、体积和版本见 [MANIFEST.md](MANIFEST.md)；第三方许可见
-> [NOTICE.md](NOTICE.md)。
+> 清单类信息：[字体](docs/FONTS.md) · [VS Code 插件](docs/VSCODE.md) ·
+> [脚本与外部命令](docs/SCRIPTS.md)；文件数量、体积和版本见 [MANIFEST.md](MANIFEST.md)；
+> 第三方许可见 [NOTICE.md](NOTICE.md)。
 
 ---
 
@@ -55,8 +57,8 @@ cd noctalia-niri
 - 用 `--skip-jb` 可以跳过 `.jetbrains-helper` 压缩包（公开仓库或不需要补丁时）。
 - 默认会把 `extras/jetbrains-helper.zip` 解压到 `~/.jetbrains-helper/`；
   解压前会备份旧的整个目录。
-- 保留文件权限；`~/.local/bin/session-sound`、`scratch-terminal` 会保持可执行。
-- 不会删除任何文件。
+- 保留文件权限；安装后 `~/.local/bin/` 下所有脚本统一 `chmod 755`。
+- 不会删除任何文件，也**不会**安装 `archive/`（旧 zsh 配置只是存档）。
 - 安装后如果系统有 `niri`，会自动执行 `niri validate` 校验配置。
 
 回滚示例：
@@ -91,14 +93,22 @@ cp -a ~/.config-backup-noctalia-niri/20261031-171500/. ~/
 | 输入法 | `home/.config/fcitx5/` | fcitx5 主配置、profile、rime 插件配置 |
 | Rime | `home/.local/share/fcitx5/rime/` | 万象方案、补丁、Lua、OpenCC、词库 |
 | 环境变量 | `home/.config/environment.d/` | 光标、Qt、portal、输入法变量 |
-| Shell | `home/.zshenv`、`.zshrc`、`.bashrc`、`.bash_profile` | zsh 入口与 bash 最小配置 |
-| Shell 模块 | `home/.config/zsh/` | 别名、补全、代理、工具集成 |
+| Shell | `home/.config/fish/`、`.bashrc`、`.bash_profile` | fish 入口与 `conf.d` PATH，bash 最小配置 |
+| Shell（旧） | `archive/.zshenv`、`archive/.zshrc`、`archive/config-zsh/` | 2026-11 之前的 zsh 配置，仅存档，`install.sh` 不再安装 |
 | 提示符 | `home/.config/starship.toml` | Starship 配置 |
-| 工具版本 | `home/.config/mise/config.toml` | Java/Gradle/Maven/Node/pnpm |
+| 工具版本 | `home/.config/mise/config.toml` | Java/Maven（Node 交给 dsh 自带运行时） |
+| 字体策略 | `home/.config/fontconfig/fonts.conf` | JetBrainsMono Nerd Font + MiSans 全局重定向 |
+| 终端美化 | `home/.config/bat/config`、`home/.config/fastfetch/` | bat 主题、fastfetch 主题与 ASCII logo |
+| 截图 | `home/.config/mark-shot/config.json` | mark-shot 标注/OCR/选区参数 |
+| VS Code | `home/.config/Code/User/settings.json` | 用户设置（插件清单见 docs） |
+| 开机项 | `home/.config/autostart/Clash Verge.desktop` | Clash Verge 自启 |
 | 文件管理器 | `home/.config/dolphinrc`、`kiorc`、`arkrc` | Dolphin / Ark 设置 |
 | 文件管理器 | `home/.local/share/kio/servicemenus/open-here.desktop` | 右键“Kitty / VS Code / Neovide 打开” |
-| 默认应用 | `home/.config/mimeapps.list` | 目录、浏览器、JetBrains 链接关联 |
-| 辅助脚本 | `home/.local/bin/session-sound`、`scratch-terminal` | Noctalia 音效、niri 临时终端 |
+| 默认应用 | `home/.config/mimeapps.list` | 目录、浏览器、Alma/Clash Verge 链接关联 |
+| 辅助脚本 | `home/.local/bin/` | `scratch-terminal`、`session-sound`、`dsh*`、`pnpm`、`convert`、`alma`（清单见 docs/SCRIPTS.md） |
+| 字体清单 | `docs/FONTS.md` | 各应用引用的字体、来源、已弃用字体 |
+| 插件清单 | `docs/VSCODE.md`、`docs/vscode-extensions.txt` | VS Code 45 个插件与版本 |
+| 脚本章节 | `docs/SCRIPTS.md` | `.local/bin` 脚本、niri 调用的外部命令、会话启动项 |
 | JetBrains 补丁 | `extras/jetbrains-helper.zip` | 压缩包，安装时解压到 `~/.jetbrains-helper/`（**私有仓库**，见警告） |
 | 参考片段 | `extras/jetbrains-vmoptions/` | 当前 IDE 的 `-javaagent` 行，安装器不自动覆盖 |
 | 依赖清单 | `packages-arch.txt` | 当前系统相关 Arch 包 |
@@ -109,34 +119,44 @@ cp -a ~/.config-backup-noctalia-niri/20261031-171500/. ~/
 ```text
 noctalia-niri/
 ├── README.md
+├── MANIFEST.md / SHA256SUMS
 ├── install.sh
 ├── packages-arch.txt
 ├── docs/
-│   └── EXCLUSIONS.md
+│   ├── EXCLUSIONS.md
+│   ├── FONTS.md
+│   ├── SCRIPTS.md
+│   ├── VSCODE.md
+│   └── vscode-extensions.txt
 ├── extras/
 │   ├── jetbrains-helper.zip
 │   └── jetbrains-vmoptions/
 │       ├── idea64.vmoptions
 │       └── pycharm64.vmoptions
+├── archive/                     # 2026-11 之前的 zsh 配置，仅存档
+│   ├── .zshenv
+│   ├── .zshrc
+│   └── config-zsh/
 └── home/
+    ├── .bashrc / .bash_profile
     ├── .config/
-    │   ├── niri/
-    │   ├── noctalia/
-    │   ├── kitty/
-    │   ├── neovide/
-    │   ├── nvim/
-    │   ├── fcitx5/
+    │   ├── niri/                # config.kdl + noctalia.kdl
+    │   ├── noctalia/            # hooks.toml
+    │   ├── kitty/               # kitty.conf + emoji.conf + current-theme.conf
+    │   ├── neovide/ nvim/
+    │   ├── fish/                # config.fish + conf.d/
+    │   ├── fcitx5/              # config, profile, conf/*
     │   ├── environment.d/
-    │   ├── zsh/
-    │   ├── gtk-3.0/
-    │   ├── gtk-4.0/
-    │   ├── qt5ct/
-    │   ├── qt6ct/
-    │   ├── btop/
-    │   ├── mise/
+    │   ├── fontconfig/          # fonts.conf（全局字体栈）
+    │   ├── fastfetch/ bat/      # 终端美化
+    │   ├── mark-shot/           # 截图工具配置
+    │   ├── Code/User/           # VS Code 用户设置
+    │   ├── autostart/           # Clash Verge 自启
+    │   ├── gtk-3.0/ gtk-4.0/ qt5ct/ qt6ct/ kdeglobals
+    │   ├── btop/ mise/ starship.toml
     │   └── xdg-desktop-portal/
     ├── .local/
-    │   ├── bin/
+    │   ├── bin/                 # 8 个脚本，见 docs/SCRIPTS.md
     │   ├── state/noctalia/
     │   └── share/
     │       ├── fcitx5/rime/
@@ -153,12 +173,16 @@ noctalia-niri/
 
 主配置是完整快照，不是最小示例，包含：
 
-- `eDP-1` 2560x1440@165、scale 1.5；
+- `eDP-2` 2560x1440@165.003、scale 1.5（不再固定 `position`，由 niri 自动排列）；
 - 触控板自然滚动、鼠标 flat 加速；
 - macOS 光标、32px；
 - 方角窗口 + Chromium/VS Code 12px 圆角例外；
-- Dolphin 浮动 1080x730、Neovide/Firefox 最大化；
+- Dolphin 浮动 1080x730、Neovide/Firefox/PokeMMO/btop/missioncenter 最大化；
+- JetBrains 全家桶（IDEA/PyCharm/GoLand/WebStorm/RustRover）打开即最大化；
+- Noctalia arch-updater 插件弹出的终端浮动，不挤占平铺布局；
+- 启动项：`noctalia`、`mark-shot --tray`；
 - Noctalia 启动、锁屏、剪贴板、启动器、亮度/音量/媒体键；
+- `Mod+Shift+S` 调 mark-shot 区域截图（`Print` 系列仍是 niri 原生截图）；
 - `debug` 中 `honor-xdg-activation-with-invalid-serial` 与
   `wait-for-frame-completion-before-queueing`（NVIDIA/Chromium 缓解项）。
 
@@ -205,11 +229,28 @@ mode = "dark"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
+[bar.default]
+font_family = "JetBrainsMono Nerd Font Propo"
+start = [ "launcher", "wallpaper", "workspaces", "active_window", "taskbar", "bongocat" ]
+end = [ "media", "tray", "notifications", "clipboard", "screenshot", "caffeine",
+        "network", "bluetooth", "volume", "brightness", "battery",
+        "yuuto/arch-updater:widget", "control-center", "clock", "session" ]
+
+[plugins]
+enabled = [ "yuuto/arch-updater" ]      # plugin_settings 里 auto_check_hours = 6
+
 [wallpaper.default]
 path = "/home/leesyuu/Pictures/wallpapers/wallhaven-vp2w7m_2560x1440.png"
+
+[wallpaper.monitors.eDP-2]
 ```
 
-壁纸已包含在仓库中，安装后路径会重写为新的 `$HOME`。
+- 面板新增 `bongocat`（`audio_spectrum = true`）与 arch-updater 小组件；
+  旧版本的 `audio_visualizer` 已移除；
+- 输出改名后，锁屏组件 id 也从 `lockscreen-login-box@eDP-1` 变成 `@eDP-2`；
+- `state.toml` 里的 `plugin_store.recommendation_secret` 属于账号侧凭据字段，
+  提交前已剥离；
+- 壁纸已包含在仓库中，安装后路径会重写为新的 `$HOME`。
 
 ---
 
@@ -217,11 +258,14 @@ path = "/home/leesyuu/Pictures/wallpapers/wallhaven-vp2w7m_2560x1440.png"
 
 已保存：
 
-- `~/.config/fcitx5/config`、`profile`
+- `~/.config/fcitx5/config`、`profile`（只保留 rime 一个输入法，触发键 `Control+space`）
 - `~/.config/fcitx5/conf/{rime,clipboard,notifications}.conf`
+- `~/.config/fcitx5/conf/classicui.conf`（候选窗主题 `spring`、竖排关闭、PerScreenDPI）
+- `~/.config/fcitx5/conf/wowtype.conf`（WowType 布局：横向、9 候选、模糊音、语音/翻译开关）
 - `~/.local/share/fcitx5/rime/` 下的：
   - 万象方案与补丁（`*.schema.yaml`、`custom/*.custom.yaml`）
-  - 词库（`dicts/*.dict.yaml`、`wanxiang_reverse.dict.yaml`）
+  - 其他输入方案的 `*.custom.yaml`（bopomofo / cangjie5 / luna_pinyin / stroke / terra_pinyin 等，默认未启用）
+  - 词库（`dicts/*.dict.yaml`、`wanxiang_reverse.dict.yaml`、`user.dict.yaml`）
   - Lua 扩展（`lua/`）
   - OpenCC 数据（`opencc/`）
   - `default.yaml`、`user.yaml`、`custom_phrase.dict.yaml`
@@ -286,24 +330,91 @@ QT_QPA_PLATFORMTHEME=kde
 GTK_USE_PORTAL=1
 ```
 
-zsh 结构：
+fish 结构（`$SHELL=/usr/bin/fish`）：
 
-- `~/.zshenv`：只设置 XDG 目录和 `~/.local/bin`，无输出、无插件；
-- `~/.zshrc`：加载 `~/.config/zsh/{env,options,completion,tools,aliases,plugins}.zsh`，
-  初始化 Starship，自动执行 `proxy_on`，最后加载语法高亮；
-- `~/.config/zsh/proxy.zsh`：FlClash 代理开关，默认 `127.0.0.1:7890`。
+- `~/.config/fish/config.fish`：交互式时 `eza` 代替 `ls`、`bat` 代替 `cat`，
+  并 `mise activate fish | source`；
+- `~/.config/fish/conf.d/00-local-bin.fish`：把 `~/.local/bin`、
+  `~/.local/share/npm-global/bin` 提到 `PATH` 前面；
+- `~/.bashrc`：同样的 eza/bat 别名 + `grep` 颜色，供 `bash -lc` 使用；
+- `~/.config/mise/config.toml`：只保留 `java = temurin-27`、`maven`——
+  Node 不再走 mise，统一由 dsh 自带运行时（`~/.local/share/dsh/runtime/node`）提供。
 
-> `~/.zshrc` 会自动打开代理。若新机器没有 FlClash，先注释掉 `proxy_on`，
-> 否则部分命令会连不上网。
+> zsh 时代的 `~/.zshenv`、`~/.zshrc`、`~/.config/zsh/*` 已移到 `archive/`，
+> `install.sh` 不会安装它们；原文件仍可在 git 历史里查到。
 
 ---
 
 ## kitty / Neovide / Neovim
 
-- kitty 使用 `CommitMono Nerd Font` 14pt，无标题栏，关闭确认弹窗，
-  强制 `/usr/bin/zsh`；主题来自 `themes/noctalia.conf`。
-- Neovide 使用 `CommitMono Nerd Font` + `LXGW WenKai Screen` 回退，14pt。
+- kitty 使用 `JetBrainsMono Nerd Font Mono` 13pt，无标题栏，关闭确认弹窗，
+  `shell /usr/bin/fish`；配色先 include `themes/noctalia.conf`，再由
+  `BEGIN_KITTY_THEME` 块里的 `current-theme.conf`（Gruvbox Material Dark Hard）覆盖。
+- Neovide 使用 `JetBrainsMono Nerd Font Mono` + `MiSans` 回退，14.0；
+  `options.lua` 里把 `neovide_refresh_rate` 设成 165（仅 `--no-vsync` 时生效）。
+- Neovim 额外启用了 LazyVim 的 `lang.rust` extra，treesitter 预装
+  `latex/css/scss/svelte/typst/vue`（norg 需手工编译，配置里有命令）。
 - Neovim 是 LazyVim 配置，`lazy-lock.json` 锁定插件版本；首次启动需要网络。
+
+---
+
+## 字体策略（新增）
+
+`~/.config/fontconfig/fonts.conf` 是 2026-11 新增的全局字体映射：
+
+- UI / `sans-serif` / `system-ui` / `serif` → `JetBrainsMono Nerd Font Propo`，
+  CJK 回退 `MiSans`，emoji 回退 `Noto Color Emoji`；
+- `monospace` / 终端 / 编辑器 → `JetBrainsMono Nerd Font Mono`，同样 CJK/emoji 回退；
+- `lang` 含 `zh` 的请求一律 prepend `MiSans`；
+- `Noto Sans (SC/CJK SC)`、`PingFang SC`、`Microsoft YaHei`、`Source Han *`、
+  `Ubuntu`、`Cantarell`、`DejaVu Sans`、`Arial`、`Helvetica` 等网页常点名的家族
+  全部 `binding="same"` 指向同一套栈，避免掉进 `Noto Sans CJK JP` 的日文字形。
+
+细节与各应用实际引用见 [docs/FONTS.md](docs/FONTS.md)。
+
+---
+
+## 终端美化：eza / bat / fastfetch
+
+- `~/.config/bat/config`：`--theme=gruvbox-dark --italic-text=always`；
+- `~/.config/fastfetch/`：自定义 `config.jsonc` + `ascii.txt` 与说明，带 Nerd Font 图标；
+- `~/.bashrc` / `~/.config/fish/config.fish`：`ls`→`eza --icons=always`、
+  `cat`→`bat --style=plain`，另有 `ll/la/lt` 别名。
+
+---
+
+## 截图：mark-shot
+
+- `mark-shot --tray` 随 niri 启动常驻托盘；
+- `Mod+Shift+S` → `mark-shot`（区域截图，可直接标注 / 贴图 / OCR）；
+- OCR 后端 `rapidocr`，`resultPanel = true`，超时 30s；
+- 配置文件里的 `globalHotkeys.capture = "Ctrl+Alt+S"` 目前 `enabled = false`，
+  真正生效的是上面的 niri 绑定；
+- 配置已入库（`home/.config/mark-shot/config.json`，API key 全空），
+  选区历史与锁文件不入库。
+
+---
+
+## VS Code
+
+只保存用户设置与插件清单：
+
+- `home/.config/Code/User/settings.json`：`Shades of Purple (Super Dark)` 主题、
+  `material-icon-theme` 图标、`CommitMono Nerd Font Propo` 18pt、关闭 Workspace Trust、Copilot 全关；
+- `docs/vscode-extensions.txt`：45 个插件（`code --list-extensions --show-versions` 导出）；
+- 恢复：`cut -d@ -f1 docs/vscode-extensions.txt | xargs -n1 code --install-extension`。
+
+分组说明见 [docs/VSCODE.md](docs/VSCODE.md)。
+
+---
+
+## 脚本清单
+
+`~/.local/bin/` 现共 8 个脚本入库：`scratch-terminal`、`session-sound`、
+`dsh`、`dsh-update`、`dsh-update-node`、`pnpm`、`convert`、`alma`。
+每个脚本的作用、依赖，以及 niri 快捷键调用的所有外部命令（`noctalia msg`、
+`wpctl`、`playerctl`、`missioncenter`、`mark-shot`…）整理在
+[docs/SCRIPTS.md](docs/SCRIPTS.md)。
 
 ---
 
@@ -314,7 +425,7 @@ zsh 结构：
 - `arkrc`：侧边栏、状态栏；
 - `open-here.desktop`：目录右键“在此处打开 Kitty / VS Code / Neovide”；
 - `mimeapps.list`：目录默认 Dolphin，HTTP/HTTPS 默认 Firefox；
-- `kdeglobals`：字体 MiSans / CommitMono，图标 Papirus-Dark。
+- `kdeglobals`：字体 JetBrainsMono Nerd Font Propo（fixed 用 Mono），图标 Papirus-Dark。
 
 `~/.config/session/dolphin_*`（上次打开的标签页）**未包含**，因为其中含有
 个人文件路径。
@@ -368,25 +479,30 @@ VM options。当前 IDE 的 javaagent 行保存在 `extras/jetbrains-vmoptions/`
 
 ### 运行环境
 
-- Arch Linux（当前快照）
-- niri 26.04、Noctalia 5.4.0
-- kitty 0.49.2、Neovide 0.16.2、Neovim 0.12.6
-- fcitx5 5.1.23、fcitx5-rime、万象拼音
+- Arch Linux（当前快照，2026-12-01）
+- niri 26.04、Noctalia 5.6.0
+- kitty 0.51.1、Neovide 0.16.2、Neovim 0.12.6
+- fcitx5 5.1.24、fcitx5-rime、万象拼音、WowType 配置
 - Dolphin / Ark / KDE 平台主题
-- zsh、Starship、mise
+- fish、Starship、mise（Node 由 dsh 自带运行时提供）
+- eza、bat、fastfetch、mark-shot
 
 完整包名见 [packages-arch.txt](packages-arch.txt)。AUR 包（`niri-git`、
 `noctalia` 等）请按本机仓库实际名称安装。
 
 ### 字体
 
-配置引用了以下字体，仓库不包含字体文件：
+配置引用了以下字体，仓库不包含字体文件（字体文件本身约 8.6 GB）：
 
-- CommitMono Nerd Font
-- JetBrainsMono Nerd Font
-- MiSans
-- LXGW WenKai Screen（霞鹜文楷屏幕阅读版）
-- Noto Color Emoji
+- `JetBrainsMono Nerd Font Mono` / `JetBrainsMono Nerd Font Propo`
+  （`ttf-jetbrains-mono-nerd`，等宽与比例两种用途）
+- `CommitMono Nerd Font Propo`（VS Code 编辑器字体，来自 Nerd Fonts v3.5.1 包）
+- `MiSans`（CJK 回退，10 个字重）
+- `Noto Sans CJK` / `Noto Color Emoji`
+
+`LXGW WenKai Screen`（霞鹜文楷）已不再被任何配置引用，系统里也已卸载。
+各应用具体引用了哪一款、字号多少、`fontconfig` 如何重定向，见
+[docs/FONTS.md](docs/FONTS.md)。
 
 安装后运行 `fc-cache -fv`，再用 `fc-list | grep -i ...` 确认。
 

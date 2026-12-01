@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [audio]
 sound_theme = "nt-user-notify"
@@ -10,7 +10,6 @@ center = []
 color = "#16EBB4"
 end = [
     "media",
-    "audio_visualizer",
     "tray",
     "notifications",
     "clipboard",
@@ -21,15 +20,16 @@ end = [
     "volume",
     "brightness",
     "battery",
+    "yuuto/arch-updater:widget",
     "control-center",
     "clock",
     "session"
 ]
-font_family = "JetBrainsMono Nerd Font"
+font_family = "JetBrainsMono Nerd Font Propo"
 icon_color = "#4CD543"
 margin_edge = 3
 margin_ends = 6
-start = [ "launcher", "wallpaper", "workspaces", "active_window", "taskbar" ]
+start = [ "launcher", "wallpaper", "workspaces", "active_window", "taskbar", "bongocat" ]
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -53,25 +53,25 @@ pre_action_fade_seconds = 0
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@eDP-2" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-2"]
     box_height = 196.0
     box_width = 810.0
     cx = 854.0
     cy = 778.0
-    output = "eDP-1"
+    output = "eDP-2"
     placement_height = 960.0
     placement_width = 1707.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-2".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -88,17 +88,20 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[plugin_settings."yuuto/arch-updater"]
+auto_check_hours = 6
+
 [plugins]
-enabled = []
+enabled = [ "yuuto/arch-updater" ]
 
 [shell]
 clipboard_auto_paste = "ctrl_shift_v"
+lang = "zh-Hans"
 launch_apps_as_systemd_services = true
 polkit_agent = true
 
     [shell.launcher]
     show_app_actions = true
-    sort_by_usage = false
 
     [shell.panel]
     transparency_mode = "glass"
@@ -119,8 +122,22 @@ path = "/home/leesyuu/Pictures/wallpapers/wallhaven-vp2w7m_2560x1440.png"
 [wallpaper.last]
 path = "/home/leesyuu/Pictures/wallpapers/wallhaven-vp2w7m_2560x1440.png"
 
-[wallpaper.monitors.eDP-1]
+[wallpaper.monitors.eDP-2]
 path = "/home/leesyuu/Pictures/wallpapers/wallhaven-vp2w7m_2560x1440.png"
+
+[widget.active_window]
+enabled = false
+
+[widget.bongocat]
+audio_spectrum = true
+input_devices = [
+    "/dev/input/by-path/platform-i8042-serio-0-event-kbd",
+    "/dev/input/by-id/usb-ITE_Tech._Inc._ITE_Device_8910_-event-kbd",
+    "/dev/input/by-id/usb-ITON_Corp._MPMouseNearLink_DG20240105-event-kbd"
+]
+tappy_mode = true
+type = "noctalia/bongocat:cat"
+use_mpris_filter = true
 
 [widget.clock]
 font_weight = 800
@@ -142,3 +159,6 @@ visualization = "graph"
 
 [widget.taskbar]
 icon_scale = 1.5000000000000002
+
+[widget.tray]
+hidden = [ "nm-applet" ]

@@ -1,0 +1,15 @@
+{
+    "security.workspace.trust.enabled": false,
+    "workbench.iconTheme": "material-icon-theme",
+    "editor.fontFamily": "CommitMono Nerd Font Propo",
+    "editor.fontSize": 18,
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "python": false
+    },
+    "workbench.colorTheme": "Shades of Purple (Super Dark)",
+    "workbench.colorCustomizations": {}
+}

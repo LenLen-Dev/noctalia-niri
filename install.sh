@@ -68,9 +68,11 @@ REPLACEMENT="$(sed_replacement "$TARGET")"
 needs_rewrite() {
   local rel="$1"
   case "$rel" in
-    *.kdl|*.toml|*.conf|*.zsh|*.ini|*.css|*.desktop|*.list|*.yaml|*.yml|*.json|*.md|*.txt|*.vmoptions|*.sh)
+    *.kdl|*.toml|*.conf|*.zsh|*.fish|*.ini|*.css|*.desktop|*.list|*.yaml|*.yml|*.json|*.jsonc|*.md|*.txt|*.vmoptions|*.sh)
       return 0 ;;
-    .bashrc|.bash_profile|.zshenv|.zshrc|*/session-sound|*/scratch-terminal)
+    .bashrc|.bash_profile|.zshenv|.zshrc)
+      return 0 ;;
+    */session-sound|*/scratch-terminal|*/dsh|*/dsh-update|*/dsh-update-node|*/alma|*/convert|*/pnpm)
       return 0 ;;
   esac
   return 1
@@ -147,7 +149,8 @@ if [[ $SKIP_JB -eq 0 ]]; then
 fi
 
 if [[ $DRY_RUN -eq 0 ]]; then
-  chmod 755 "$TARGET/.local/bin/session-sound" "$TARGET/.local/bin/scratch-terminal" 2>/dev/null || true
+  # 用户脚本每次都恢复可执行位（仓库里带 permission，但 checkout 可能被 umask 影响）
+  find "$TARGET/.local/bin" -maxdepth 1 -type f -exec chmod 755 {} + 2>/dev/null || true
 
   echo
   echo "已安装 $changed 个配置文件，备份 $backed_up 项旧内容。"

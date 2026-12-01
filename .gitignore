@@ -21,6 +21,21 @@ home/.config/session/
 home/.local/state/noctalia/recently_used.json
 home/.local/state/noctalia/usage_counts.json
 home/.local/state/noctalia/notification_history.json
+home/.local/state/noctalia/state.toml.bak*
+# mark-shot：锁文件与当前选区历史
+home/.config/mark-shot/*.lock
+home/.config/mark-shot/selection-history.json
+home/.config/mark-shot/annotation-state.json
+# fish 通用变量（含历史路径、PATH 缓存）
+home/.config/fish/fish_variables
+# fastfetch 配置目录里的上游 .git（本机 clone 而非 vendored）
+home/.config/fastfetch/.git/
+# Rime 个人学习数据
+home/.local/share/fcitx5/rime/*.userdb/
+home/.local/share/fcitx5/rime/build/
+home/.local/share/fcitx5/rime/sync/
+home/.local/share/fcitx5/rime/installation.yaml
+home/.local/share/fcitx5/rime/wanxiang-lts-zh-hans.gram
 
 # If you decide to publish this repo publicly, uncomment the next line
 # and remove the archive from git history before pushing.

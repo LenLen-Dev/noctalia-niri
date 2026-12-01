@@ -1,6 +1,7 @@
 
 [Default Applications]
-x-scheme-handler/clash=flclash-url-handler.desktop
+x-scheme-handler/alma=com.yetone.alma.url-handler.desktop
+x-scheme-handler/clash=clash-verge.desktop;
 x-scheme-handler/clashmeta=flclash-url-handler.desktop
 x-scheme-handler/flclash=flclash-url-handler.desktop
 inode/directory=org.kde.dolphin.desktop
@@ -10,3 +11,4 @@ x-scheme-handler/https=firefox.desktop
 x-scheme-handler/about=firefox.desktop
 x-scheme-handler/unknown=firefox.desktop
 x-scheme-handler/jetbrains=jetbrainsd.desktop
+x-scheme-handler/clash-verge=clash-verge.desktop;

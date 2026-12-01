@@ -1,0 +1,20 @@
+#!/bin/sh
+# dsh-purge shim begin
+if [ -z "${DSH_HOME:-}" ]; then
+  _dsh_shim_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+  for _dsh_rel in "$_dsh_shim_dir/.dsh" "$_dsh_shim_dir/../.dsh" "$_dsh_shim_dir/../../.dsh"; do
+    if [ -d "$_dsh_rel" ]; then DSH_HOME=$(CDPATH= cd -- "$_dsh_rel" && pwd); export DSH_HOME; break; fi
+  done
+  unset _dsh_shim_dir _dsh_rel
+fi
+# dsh-purge shim end
+# dsh launcher — pins DeepSeek Harness to its own Node runtime,
+# so upgrading/removing system node, mise, or pnpm never breaks it.
+DSH_ROOT="$HOME/.local/share/dsh"
+
+# Make the bundled node/npm/npx visible to dsh and every child process it spawns.
+PATH="$DSH_ROOT/runtime/node/bin:$PATH"
+export PATH
+
+exec "$DSH_ROOT/runtime/node/bin/node" \
+  "$DSH_ROOT/npm-global/lib/node_modules/@deepseek-ai/dsh/lib/bin.js" "$@"

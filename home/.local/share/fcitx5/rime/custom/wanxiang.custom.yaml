@@ -1,6 +1,10 @@
 # 本文件的工作目录是在用户根目录，本目录携带是因为如果放外面就会更新的时候覆盖你的修改，因此我只能藏起来。
 # 如果没有按初始化说明进行初始化那么你需要手动复制本文件到上层目录，请知悉。
 patch:
+  # 只使用英文键盘输入英文；Rime 方案内保持中文
+  "switches/@0/reset": 0
+  "switches/@4/reset": 0
+  "switches/@13/reset": 0
   speller/algebra:
     __patch:
       #- wanxiang_algebra:/模糊音_nl

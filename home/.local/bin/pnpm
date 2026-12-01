@@ -1,0 +1,7 @@
+#!/bin/sh
+# pnpm — runs with dsh's bundled Node runtime (kept out of system/mise node).
+ROOT="$HOME/.local/share/dsh"
+PATH="$ROOT/runtime/node/bin:$PATH"
+export PATH
+
+exec "$ROOT/runtime/node/bin/node" "$ROOT/npm-global/lib/node_modules/pnpm/bin/pnpm.mjs" "$@"

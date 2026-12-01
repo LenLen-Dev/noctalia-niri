@@ -1,48 +1,70 @@
-# Arch Linux packages relevant to this snapshot (queried 2026-10-31)
-# AUR packages are marked; install names may differ if you use a different repo.
-niri-git                 # AUR / git build
-noctalia                 # AUR
-noctalia-greeter         # optional login greeter
-kitty
+# Arch Linux packages relevant to this snapshot (queried 2026-12-01)
+# 当前使用官方仓库 + AUR（paru / yay 都已安装）。
+niri                     # 26.04
+noctalia                 # 5.6.0
+noctalia-greeter         # 可选登录器
+kitty                    # 0.51.1
 kitty-shell-integration
 kitty-terminfo
 neovide
 neovim
-fcitx5
+fcitx5                   # 5.1.24
 fcitx5-configtool
 fcitx5-gtk
 fcitx5-qt
 fcitx5-rime
+mark-shot                # 0.2.6，截图/标注/OCR，随 niri 启动常驻托盘
 dolphin
 ark
-qt6ct-kde
+qt6ct
+kvantum
 papirus-icon-theme
-btop
+btop                     # 1.4.8
+fastfetch                # 2.72.0
+bat                      # 0.26.1
+eza                      # 0.23.5
+fzf
+zoxide
+fd
 starship
-zsh
-zsh-autosuggestions
-zsh-completions
-zsh-syntax-highlighting
-fuzzel                  # optional launcher, not used by the current niri binds
-nautilus                # installed but not the default file manager
+mise                     # java / maven 版本管理
+fish                     # 4.9.3，默认 shell
+nautilus                 # 装了但不是默认文件管理器
+fuzzel                   # 可选 launcher，当前 niri 绑定未使用
+grim                     # niri 截图周边工具
+wl-clipboard
 wireplumber
 pipewire-pulse
 playerctl
 mission-center
-python                  # used by scratch-terminal's JSON parsing
-eza
-bat
-fzf
-zoxide
-fd
+python                   # scratch-terminal 的 JSON 解析
+noto-fonts
+noto-fonts-cjk
 noto-fonts-emoji
+ttf-jetbrains-mono-nerd  # 3.5.1，JetBrainsMono Nerd Font Mono/Propo
+ttf-dejavu
+ttf-liberation
+ttf-carlito
+ttf-hack
+adwaita-fonts
+nodejs                   # 系统 node 仅兜底，dsh/pnpm 用自带运行时
 
-# 万象拼音本体：按 AUR/上游安装，包名可能是 rime-wanxiang 或类似名称。
-# 本仓库已带主要词库；语法模型 wanxiang-lts-zh-hans.gram 未包含。
+# zsh 相关（zsh、zsh-autosuggestions、zsh-completions、zsh-syntax-highlighting）
+# 已卸载；配置归档在 archive/。
 
-# 字体（仓库不包含字体文件）：
-#   CommitMono Nerd Font
-#   JetBrainsMono Nerd Font
-#   MiSans
-#   LXGW WenKai Screen
-#   Noto Color Emoji
+# AUR / 上游安装（包名可能不同）：
+#   niri、noctalia、mark-shot 在本机来自仓库/上游 bin
+#   万象拼音：按 amzxyz/rime-wanxiang 安装，语法模型 wanxiang-lts-zh-hans.gram 未入库
+#   WowType：~/.config/fcitx5/conf/wowtype.conf 已入库，词库在 ~/.local/share/wowtype/
+
+# 本地安装（~/.local/bin + ~/.local/opt，不入库）：
+#   lazygit、tectonic、uv/uvx、herdr-core、~/.local/opt/{alma,imagemagick}
+#   ~/.local/share/dsh（DeepSeek Harness 自带 node 运行时）
+
+# 字体（仓库不含字体文件，见 docs/FONTS.md）：
+#   JetBrainsMono Nerd Font Mono / Propo   （ttf-jetbrains-mono-nerd）
+#   CommitMono Nerd Font Propo             （VS Code；Nerd Fonts v3.5.1 整包）
+#   Nerd Fonts v3.5.1 其余 71 个家族        （~/.local/share/fonts/nerd-fonts-v3.5.1/）
+#   MiSans（10 字重）                       （~/.local/share/fonts/MiSans/）
+#   Noto Sans CJK / Noto Color Emoji
+#   LXGW WenKai Screen 已弃用并卸载

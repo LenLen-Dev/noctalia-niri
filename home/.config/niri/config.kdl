@@ -43,18 +43,17 @@ input {
     }
 }
 
-output "eDP-1" {
+output "eDP-2" {
     mode "2560x1440@165.003"
     scale 1.5
     transform "normal"
-    position x=1280 y=0
 }
 
 cursor {
     xcursor-theme "macOS"
     xcursor-size 32
-    hide-when-typing true
-    hide-after-inactive-ms 1000
+    // hide-when-typing true
+    // hide-after-inactive-ms 30000
 }
 
 layout {
@@ -99,6 +98,8 @@ layout {
 
 // ========== 开机自启 ==========
 spawn-at-startup "noctalia"
+// mark-shot 常驻托盘（托盘图标 + 全局快捷键 Ctrl+Alt+S / 录制控制）
+spawn-at-startup "mark-shot" "--tray"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -149,6 +150,13 @@ window-rule {
     default-floating-position x=300 y=55 relative-to="top-left"
 }
 
+// Arch Updater 插件弹出的终端（更新 / 日志 / .pacnew 合并）：浮动，不挤占平铺布局
+window-rule {
+    match app-id=r#"^arch-updater$"#
+    match app-id=r#"^dev\.noctalia\.arch-updater$"#
+    open-floating true
+}
+
 /-window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
@@ -164,6 +172,9 @@ window-rule {
   match app-id="neovide"
   match app-id="firefox"
   match title="Neovim"
+  match app-id="PokeMMO"
+  match app-id="btop"
+  match app-id="missioncenter"
   geometry-corner-radius 0
   clip-to-geometry false
 
@@ -192,6 +203,20 @@ window-rule {
   clip-to-geometry true
 
   open-maximized true
+}
+
+// JetBrains 全家桶（IDEA / PyCharm / GoLand / WebStorm / RustRover）：打开即最大化
+// app-id 取自各 .desktop 的 StartupWMClass，Wayland 原生窗口实测为 jetbrains-<product>
+window-rule {
+    match app-id=r#"^jetbrains-idea$"#
+    match app-id=r#"^jetbrains-idea-ce$"#
+    match app-id=r#"^jetbrains-pycharm$"#
+    match app-id=r#"^jetbrains-pycharm-ce$"#
+    match app-id=r#"^jetbrains-goland$"#
+    match app-id=r#"^jetbrains-webstorm$"#
+    match app-id=r#"^jetbrains-rustrover$"#
+
+    open-maximized true
 }
 
 overview {
@@ -232,7 +257,7 @@ binds {
     // 浏览器
     Mod+B hotkey-overlay-title="Run an Application: firefox" { spawn "firefox"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
-    Ctrl+Shift+escape hotkey-overlay-title="打开任务管理器" { spawn "mission-center"; }
+    Ctrl+Shift+escape hotkey-overlay-title="打开任务管理器" { spawn "missioncenter"; }
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
 
@@ -474,6 +499,9 @@ binds {
     // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
+
+    // 使用 mark-shot 进行区域截图与标注（截图后可直接标注、贴图、OCR）。
+    Mod+Shift+S { spawn "mark-shot"; }
 
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
